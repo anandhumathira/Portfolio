@@ -17,8 +17,17 @@ import Container from "@mui/material/Container";
 
 const Navbar = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const toggleDrawer = (open) => (event) => {
     if (
@@ -38,35 +47,48 @@ const Navbar = () => {
 
   const menuItems = (
     <List>
-      <ListItem button component="a" href="#home" onClick={toggleDrawer(false)}>
-        <ListItemText primary="Home" />
-      </ListItem>
-      <ListItem button component="a" href="#about" onClick={toggleDrawer(false)}>
-        <ListItemText primary="About" />
-      </ListItem>
-      <ListItem button component="a" href="#skill" onClick={toggleDrawer(false)}>
-        <ListItemText primary="Skill" />
-      </ListItem>
-      <ListItem button component="a" href="#experience" onClick={toggleDrawer(false)}>
-        <ListItemText primary="Experience" />
-      </ListItem>
-      <ListItem button component="a" href="#projects" onClick={toggleDrawer(false)}>
-        <ListItemText primary="Project" />
-      </ListItem>
-      <ListItem button component="a" href="#contact" onClick={toggleDrawer(false)}>
-        <ListItemText primary="Contact" />
-      </ListItem>
+      {['Home', 'About', 'Skill', 'Experience', 'Projects', 'Contact'].map((text) => (
+        <ListItem button component="a" href={`#${text.toLowerCase()}`} onClick={toggleDrawer(false)} key={text}>
+          <ListItemText 
+            primary={text} 
+            primaryTypographyProps={{ 
+              style: { fontFamily: 'var(--font-sans)', fontWeight: 600, fontSize: '1.1rem', letterSpacing: '1px' } 
+            }} 
+          />
+        </ListItem>
+      ))}
     </List>
   );
 
   return (
     <>
-      <AppBar position="fixed" style={{ backgroundColor: "#242526" }}>
+      <AppBar 
+        position="fixed" 
+        elevation={scrolled ? 4 : 0}
+        style={{ 
+          background: scrolled ? 'rgba(10, 10, 26, 0.85)' : 'transparent',
+          backdropFilter: scrolled ? 'blur(12px)' : 'none',
+          WebkitBackdropFilter: scrolled ? 'blur(12px)' : 'none',
+          borderBottom: scrolled ? '1px solid rgba(0, 240, 255, 0.1)' : 'none',
+          transition: 'all 0.4s ease-in-out',
+          padding: scrolled ? '5px 0' : '15px 0'
+        }}
+      >
         <Toolbar>
           <Container>
             <Grid container alignItems="center" justifyContent="space-between">
               <Grid item xs={3} container justifyContent="start">
-                <Typography variant="h6" align="start" style={{ color: "#CE9552" }}>
+                <Typography 
+                  variant="h5" 
+                  align="start" 
+                  className="text-gradient"
+                  style={{ 
+                    fontFamily: 'var(--font-sans)',
+                    fontWeight: 800,
+                    letterSpacing: '2px',
+                    textTransform: 'uppercase'
+                  }}
+                >
                   Anandhu
                 </Typography>
               </Grid>
@@ -78,17 +100,41 @@ const Navbar = () => {
                     aria-label="menu"
                     onClick={toggleDrawer(true)}
                   >
-                    <MenuIcon />
+                    <MenuIcon style={{ color: 'var(--accent-cyan)' }} />
                   </IconButton>
                 ) : (
-                  <>
-                    <Button color="inherit" component="a" href="#home">Home</Button>
-                    <Button color="inherit" component="a" href="#about">About</Button>
-                    <Button color="inherit" component="a" href="#skill">Skill</Button>
-                    <Button color="inherit" component="a" href="#experience">Experience</Button>
-                    <Button color="inherit" component="a" href="#projects">Project</Button>
-                    <Button color="inherit" component="a" href="#contact">Contact</Button>
-                  </>
+                  <div style={{ display: 'flex', gap: '20px' }}>
+                    {['Home', 'About', 'Skill', 'Experience', 'Projects', 'Contact'].map((text) => (
+                      <Button 
+                        key={text}
+                        color="inherit" 
+                        component="a" 
+                        href={`#${text.toLowerCase()}`}
+                        style={{
+                          fontFamily: 'var(--font-sans)',
+                          fontWeight: 500,
+                          textTransform: 'uppercase',
+                          letterSpacing: '1px',
+                          fontSize: '0.9rem',
+                          color: 'var(--text-primary)',
+                          opacity: 0.8,
+                          transition: 'all 0.3s'
+                        }}
+                        onMouseOver={(e) => {
+                          e.target.style.opacity = 1;
+                          e.target.style.color = 'var(--accent-cyan)';
+                          e.target.style.textShadow = '0 0 8px rgba(0, 240, 255, 0.6)';
+                        }}
+                        onMouseOut={(e) => {
+                          e.target.style.opacity = 0.8;
+                          e.target.style.color = 'var(--text-primary)';
+                          e.target.style.textShadow = 'none';
+                        }}
+                      >
+                        {text}
+                      </Button>
+                    ))}
+                  </div>
                 )}
               </Grid>
             </Grid>
@@ -101,16 +147,26 @@ const Navbar = () => {
         onClose={toggleDrawer(false)}
         sx={{
           "& .MuiDrawer-paper": {
-            backgroundColor: "#242526",
-            color: "#FFFFFF",
+            backgroundColor: "var(--bg-secondary)",
+            color: "var(--text-primary)",
+            borderBottom: '1px solid var(--accent-cyan)'
           },
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", padding: "0 16px" }}>
-          <Typography variant="h6" align="start" style={{ alignSelf: "center", color:'#CE9552' }}>
-            Anandhu
+        <div style={{ display: "flex", justifyContent: "space-between", padding: "16px", alignItems: 'center' }}>
+          <Typography 
+            variant="h5" 
+            className="text-gradient"
+            style={{ 
+              fontFamily: 'var(--font-sans)',
+              fontWeight: 800,
+              letterSpacing: '2px',
+              textTransform: 'uppercase'
+            }}
+          >
+            Anandhu.
           </Typography>
-          <IconButton onClick={toggleDrawer(false)} color="inherit">
+          <IconButton onClick={toggleDrawer(false)} style={{ color: 'var(--accent-cyan)' }}>
             <CloseIcon />
           </IconButton>
         </div>

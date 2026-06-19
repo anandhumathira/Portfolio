@@ -1,23 +1,23 @@
 import React, { useState, useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
-import { Typography, Grow, Button } from "@mui/material";
+import { Typography, Grow } from "@mui/material";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { faLinkedin } from "@fortawesome/free-brands-svg-icons";
+
+const headings = [
+  "Front-End Developer",
+  "MERN Stack Developer",
+  "Back-End Developer",
+];
 
 const Home = () => {
   const [currentHeadingIndex, setCurrentHeadingIndex] = useState(0);
   const [showingHeading, setShowingHeading] = useState(true);
   const [currentVisibleChars, setCurrentVisibleChars] = useState(0);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768); 
-
-  const headings = [
-    "Front-End Developer",
-    "Mern Stack Developer",
-    "Back-End Developer",
-  ];
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -29,10 +29,9 @@ const Home = () => {
         ); // Cycle through headings
         setShowingHeading(true); // Start showing the next heading
         setCurrentVisibleChars(0); // Reset visible characters count
-      }, 100); // Time to wait after erasing (adjust as needed)
-    }, 8000); // Time interval for each heading (adjust as needed)
+      }, 100); 
+    }, 4000); 
 
-    // Clean up the interval on component unmount
     return () => clearInterval(interval);
   }, []);
 
@@ -41,14 +40,13 @@ const Home = () => {
     if (showingHeading) {
       timeout = setTimeout(() => {
         setCurrentVisibleChars((prevChars) => prevChars + 1);
-      }, 100); // Adjust typing speed (100ms per character)
+      }, 100); 
     } else {
       timeout = setTimeout(() => {
         setCurrentVisibleChars((prevChars) => prevChars - 1);
-      }, 50); // Adjust erasing speed (50ms per character)
+      }, 50); 
     }
 
-    // Clear timeout on component unmount or when showingHeading changes
     return () => clearTimeout(timeout);
   }, [showingHeading, currentVisibleChars]);
 
@@ -59,55 +57,60 @@ const Home = () => {
 
   useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768); // Adjust width threshold as needed
+      setIsMobile(window.innerWidth <= 768);
     };
-
     window.addEventListener("resize", handleResize);
-
-    // Clean up event listener on component unmount
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   return (
-    <section id="home">
-      <div
-        className="container-fluid"
-        style={{ background: "#242526", color: "#ffffff" }}
-      >
-        <div className="row">
+    <section id="home" className="section-padding" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center' }}>
+      <div className="container-fluid animate-fade-in">
+        <div className="row align-items-center">
           <div
-            className="col-md-6 order-md-1 order-2"
+            className="col-md-6 order-md-1 order-2 text-md-start text-center px-md-5"
             style={{
-              marginTop: isMobile ? "5rem" : "13rem",
-              marginBottom: isMobile ? "5rem" : "10rem",
+              marginTop: isMobile ? "2rem" : "0",
             }}
           >
-            <Grow in={true} timeout={500}>
+            <Grow in={true} timeout={800}>
               <div>
                 <Typography
-                  variant="h4"
+                  variant="h2"
                   component="h1"
-                  style={{ minHeight: "1em" }}
-                >
-                  {visibleHeading}
-                </Typography>
-                <Typography
-                  variant="h6"
-                  align="center"
-                  style={{
-                    alignSelf: "center",
-                    color: "#CE9552",
-                    marginTop: "1rem",
+                  className="text-gradient"
+                  style={{ 
+                    fontFamily: 'var(--font-sans)', 
+                    fontWeight: 700,
+                    minHeight: "1.2em",
+                    marginBottom: '1rem',
+                    display: 'inline-block'
                   }}
                 >
-                  Hello! I'm Anandhu S, A Developer based in India.
+                  {visibleHeading}<span style={{ color: 'var(--accent-cyan)' }}>|</span>
                 </Typography>
-                <div style={{ marginTop: "1rem" }}>
+                <Typography
+                  variant="h5"
+                  className="text-muted-custom"
+                  style={{
+                    fontFamily: 'var(--font-sans)',
+                    fontWeight: 400,
+                    lineHeight: 1.6,
+                    marginBottom: '2rem'
+                  }}
+                >
+                  Hello! I'm <strong style={{ color: 'var(--text-primary)', fontWeight: 700 }}>Anandhu S</strong>, a Developer based in India building high-performance tech solutions.
+                </Typography>
+                
+                <div style={{ marginBottom: "2.5rem", display: 'flex', gap: '20px', justifyContent: isMobile ? 'center' : 'flex-start' }}>
                   <a
                     href="https://github.com/anandhumathira"
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ color: "#CE9552", marginRight: "1rem" }}
+                    className="text-cyan"
+                    style={{ transition: 'all 0.3s', textShadow: '0 0 5px rgba(0, 240, 255, 0.5)' }}
+                    onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.color = '#fff'; }}
+                    onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.color = 'var(--accent-cyan)'; }}
                   >
                     <FontAwesomeIcon icon={faGithub} size="2x" />
                   </a>
@@ -115,27 +118,33 @@ const Home = () => {
                     href="https://www.linkedin.com/in/anandhu-s-330420200/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ color: "#CE9552", marginRight: "1rem" }}
+                    className="text-cyan"
+                    style={{ transition: 'all 0.3s', textShadow: '0 0 5px rgba(0, 240, 255, 0.5)' }}
+                    onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.color = '#fff'; }}
+                    onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.color = 'var(--accent-cyan)'; }}
                   >
                     <FontAwesomeIcon icon={faLinkedin} size="2x" />
                   </a>
                   <a
                     href="mailto:anandhumathira1998@gmail.com"
-                    style={{ color: "#CE9552", marginRight: "1rem" }}
+                    className="text-cyan"
+                    style={{ transition: 'all 0.3s', textShadow: '0 0 5px rgba(0, 240, 255, 0.5)' }}
+                    onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.color = '#fff'; }}
+                    onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.color = 'var(--accent-cyan)'; }}
                   >
                     <FontAwesomeIcon icon={faEnvelope} size="2x" />
                   </a>
                 </div>
-                <div style={{ marginTop: "2rem" }}>
-                  <Button
-                    variant="contained"
-                    color="primary"
+                
+                <div>
+                  <a
                     href="./ANANDHU S.pdf"
                     download
-                    style={{ backgroundColor: "#CE9552", color: "#ffffff" }}
+                    className="btn-tech-filled"
+                    style={{ textDecoration: 'none', display: 'inline-block' }}
                   >
                     Download CV
-                  </Button>
+                  </a>
                 </div>
               </div>
             </Grow>
@@ -144,28 +153,53 @@ const Home = () => {
             className="col-md-6 order-md-2 order-1"
             style={{
               display: "flex",
-              justifyContent:isMobile ? "center" : "center",
+              justifyContent: "center",
               alignItems: "center",
-              marginTop: "6rem",
             }}
           >
-            <img
-              src="./123.png"
-              className="img-fluid"
-              alt="About me"
-              style={{
-                borderRadius: "45%",
-                width: isMobile ? "50vw" : "25vw",
-                height: isMobile ? "50vw" : "25vw",
-                objectFit: "cover",
-                justifyItems:'right',
-                
-                
-              }}
-            />
+            <div style={{ position: 'relative' }}>
+              <div 
+                style={{ 
+                  position: 'absolute',
+                  top: '-15px',
+                  left: '-15px',
+                  right: '15px',
+                  bottom: '15px',
+                  border: '2px dashed var(--accent-magenta)',
+                  borderRadius: '12px',
+                  boxShadow: '0 0 20px rgba(255, 0, 229, 0.4)',
+                  zIndex: 0,
+                  animation: 'pulse 3s infinite'
+                }}
+              />
+              <img
+                src="./123.png"
+                className="img-fluid"
+                alt="Anandhu S"
+                style={{
+                  borderRadius: "12px",
+                  width: isMobile ? "250px" : "350px",
+                  height: isMobile ? "250px" : "350px",
+                  objectFit: "cover",
+                  boxShadow: '0 20px 40px rgba(0,0,0,0.6)',
+                  position: 'relative',
+                  zIndex: 1,
+                  filter: 'contrast(120%)'
+                }}
+              />
+            </div>
           </div>
         </div>
       </div>
+      <style>
+        {`
+          @keyframes pulse {
+            0% { box-shadow: 0 0 10px rgba(255, 0, 229, 0.2); }
+            50% { box-shadow: 0 0 25px rgba(255, 0, 229, 0.6); }
+            100% { box-shadow: 0 0 10px rgba(255, 0, 229, 0.2); }
+          }
+        `}
+      </style>
     </section>
   );
 };

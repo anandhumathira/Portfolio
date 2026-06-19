@@ -4,12 +4,12 @@ import {
   useTheme,
   useMediaQuery,
   Box,
-  Paper,
+  Container,
   Stack,
 } from "@mui/material";
 
 import Timeline from "@mui/lab/Timeline";
-import TimelineItem from "@mui/lab/TimelineItem";
+import TimelineItem, { timelineItemClasses } from "@mui/lab/TimelineItem";
 import TimelineSeparator from "@mui/lab/TimelineSeparator";
 import TimelineConnector from "@mui/lab/TimelineConnector";
 import TimelineContent from "@mui/lab/TimelineContent";
@@ -17,14 +17,14 @@ import TimelineDot from "@mui/lab/TimelineDot";
 
 const Experience = () => {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const experiences = [
     {
-      title: "Front End Developer",
-      subtitle: "CyHive IT Solutions, Anchal, Kollam",
+      title: "Junior Software Developer",
+      subtitle: "CyHive Technologies LLP, Anchal, Kollam",
       description:
-        "Working on modern responsive web applications using React, improving UI/UX, and integrating REST APIs in real-time projects.",
+        "Working on modern responsive web applications using React,Next.js improving UI/UX, and integrating REST APIs in real-time projects.",
       year: "JANUARY 2026 - PRESENT",
     },
     {
@@ -43,120 +43,147 @@ const Experience = () => {
     },
   ];
 
-  return (
-    <Box
-      id="experience"
-      sx={{
-        background: "#242526",
-        py: { xs: 6, md: 8 },
-        px: { xs: 2, md: 4 },
+  const renderCard = (exp, index) => (
+    <div
+      className="glass-panel"
+      style={{
+        padding: "2rem",
+        transition: "transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease",
+        cursor: "default",
+        border: '1px solid rgba(255, 0, 229, 0.1)'
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.transform = "translateY(-5px)";
+        e.currentTarget.style.boxShadow = "0 15px 35px rgba(255, 0, 229, 0.2), inset 0 0 15px rgba(255, 0, 229, 0.1)";
+        e.currentTarget.style.borderColor = "var(--accent-magenta)";
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.transform = "translateY(0)";
+        e.currentTarget.style.boxShadow = "0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(112, 0, 255, 0.1)";
+        e.currentTarget.style.borderColor = "rgba(255, 0, 229, 0.1)";
       }}
     >
-      {/* Title */}
       <Typography
-        variant={isMobile ? "h4" : "h4"}
-        sx={{
-          color: "#CE9552",
-          textAlign: "center",
-          fontWeight: "bold",
-          mb: { xs: 4, md: 6 },
+        variant="caption"
+        style={{ 
+          color: "var(--accent-cyan)", 
+          fontWeight: 700, 
+          letterSpacing: '1.5px',
+          fontFamily: 'var(--font-sans)',
+          display: 'block',
+          marginBottom: '0.5rem',
+          textTransform: 'uppercase'
         }}
       >
-        Experience
+        {exp.year}
       </Typography>
 
-      {/* ---------- MOBILE VIEW (Cards Only) ---------- */}
-      {isMobile && (
-        <Stack spacing={3}>
-          {experiences.map((exp, index) => (
-            <Paper
-              key={index}
-              elevation={3}
+      <Typography 
+        variant="h5" 
+        style={{ 
+          fontFamily: 'var(--font-sans)',
+          fontWeight: 700,
+          color: 'var(--text-primary)',
+          marginBottom: '0.5rem'
+        }}
+      >
+        {exp.title}
+      </Typography>
+
+      <Typography 
+        variant="subtitle1" 
+        style={{ 
+          fontFamily: 'var(--font-sans)',
+          color: 'var(--accent-magenta)',
+          fontWeight: 600,
+          marginBottom: '1rem'
+        }}
+      >
+        {exp.subtitle}
+      </Typography>
+
+      <Typography 
+        variant="body1" 
+        style={{ 
+          fontFamily: 'var(--font-sans)',
+          color: 'var(--text-secondary)',
+          lineHeight: 1.7
+        }}
+      >
+        {exp.description}
+      </Typography>
+    </div>
+  );
+
+  return (
+    <section id="experience" className="section-padding" style={{ minHeight: '80vh' }}>
+      <Container>
+        {/* Title */}
+        <Typography
+          variant="h2"
+          className="section-title text-gradient"
+          style={{
+            fontFamily: 'var(--font-sans)',
+            fontWeight: 800,
+            display: 'block',
+            textTransform: 'uppercase',
+            letterSpacing: '2px'
+          }}
+        >
+          Experience
+        </Typography>
+
+        <Box sx={{ mt: 6 }}>
+          {/* ---------- MOBILE VIEW (Cards Only) ---------- */}
+          {isMobile && (
+            <Stack spacing={4}>
+              {experiences.map((exp, index) => (
+                <div key={index}>
+                  {renderCard(exp, index)}
+                </div>
+              ))}
+            </Stack>
+          )}
+
+          {/* ---------- DESKTOP VIEW (Timeline) ---------- */}
+          {!isMobile && (
+            <Timeline 
+              position="alternate"
               sx={{
-                p: 2.5,
-                background: "#2A2B2F",
-                color: "#fff",
-                borderRadius: 3,
+                [`& .${timelineItemClasses.root}:before`]: {
+                  flex: 1,
+                  content: '""',
+                  padding: 0,
+                },
               }}
             >
-              <Typography
-                variant="caption"
-                sx={{ color: "#CE9552", fontWeight: 600 }}
-              >
-                {exp.year}
-              </Typography>
+              {experiences.map((exp, index) => (
+                <TimelineItem key={index}>
+                  <TimelineSeparator>
+                    <TimelineDot
+                      style={{
+                        backgroundColor: "var(--accent-cyan)",
+                        boxShadow: "0 0 15px rgba(0, 240, 255, 0.6)",
+                        width: '16px',
+                        height: '16px',
+                        border: 'none'
+                      }}
+                    />
+                    {index !== experiences.length  && (
+                      <TimelineConnector style={{ backgroundColor: 'rgba(255, 0, 229, 0.3)' }} />
+                    )}
+                  </TimelineSeparator>
 
-              <Typography variant="h6" sx={{ mt: 1, fontWeight: "bold" }}>
-                {exp.title}
-              </Typography>
-
-              <Typography variant="body2" sx={{ opacity: 0.8, mb: 1 }}>
-                {exp.subtitle}
-              </Typography>
-
-              <Typography variant="body2" sx={{ lineHeight: 1.6 }}>
-                {exp.description}
-              </Typography>
-            </Paper>
-          ))}
-        </Stack>
-      )}
-
-      {/* ---------- DESKTOP VIEW (Timeline) ---------- */}
-      {!isMobile && (
-        <Timeline position="alternate">
-          {experiences.map((exp, index) => (
-            <TimelineItem key={index}>
-              <TimelineSeparator>
-                <TimelineDot
-                  sx={{
-                    backgroundColor: "#CE9552",
-                    boxShadow: "0 0 10px #CE9552",
-                  }}
-                />
-                {index !== experiences.length - 1 && <TimelineConnector />}
-              </TimelineSeparator>
-
-              <TimelineContent>
-                <Paper
-                  elevation={3}
-                  sx={{
-                    p: 3,
-                    background: "#2A2B2F",
-                    color: "#fff",
-                    borderRadius: 3,
-                    transition: "0.3s",
-                    "&:hover": {
-                      transform: "translateY(-5px)",
-                      boxShadow: "0 8px 25px rgba(0,0,0,0.4)",
-                    },
-                  }}
-                >
-                  <Typography
-                    variant="caption"
-                    sx={{ color: "#CE9552", fontWeight: 600 }}
-                  >
-                    {exp.year}
-                  </Typography>
-
-                  <Typography variant="h6" sx={{ mt: 1, fontWeight: "bold" }}>
-                    {exp.title}
-                  </Typography>
-
-                  <Typography variant="body2" sx={{ opacity: 0.8, mb: 1 }}>
-                    {exp.subtitle}
-                  </Typography>
-
-                  <Typography variant="body2" sx={{ lineHeight: 1.6 }}>
-                    {exp.description}
-                  </Typography>
-                </Paper>
-              </TimelineContent>
-            </TimelineItem>
-          ))}
-        </Timeline>
-      )}
-    </Box>
+                  <TimelineContent sx={{ py: '12px', px: 4 }}>
+                    {renderCard(exp, index)}
+                  </TimelineContent>
+                </TimelineItem>
+              ))}
+            </Timeline>
+          )}
+        </Box>
+      </Container>
+    </section>
   );
 };
 

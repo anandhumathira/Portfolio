@@ -3,58 +3,135 @@ import { Container, Box, Typography, Grid } from "@mui/material";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
+import { motion } from "framer-motion";
 
 const Contact = () => {
   return (
     <section
       id="contact"
-      style={{ background: "#242526", color: "#ffffff", padding: "3rem 3rem" }}
+      className="section-padding"
+      style={{ minHeight: '60vh', display: 'flex', alignItems: 'center' }}
     >
       <Container maxWidth="lg">
         <Typography
-          variant="h4"
-          gutterBottom
-          style={{ color: "#CE9552", textAlign: "center", fontWeight: 700 }}
+          variant="h2"
+          className="section-title text-gradient"
+          style={{
+            fontFamily: 'var(--font-sans)',
+            fontWeight: 800,
+            display: 'block',
+            textTransform: 'uppercase',
+            letterSpacing: '2px'
+          }}
         >
           Get In Touch
         </Typography>
-        <Grid container spacing={2} justifyContent="center"  style={{marginTop:'4rem'}}>
-          <Grid item xs={12} sm={4} md={4}>
-            <Box
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
-              height="100%"
-            >
-              <LocationOnIcon sx={{ mr: 1 }} />
-              <Typography variant="body1">Kollam,Kerala,India</Typography>
-            </Box>
-          </Grid>
-          <Grid item xs={12} sm={4} md={4}>
-            <Box
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
-              height="100%"
-            >
-              <EmailIcon sx={{ mr: 1 }} />
-              <Typography variant="body1">
-                anandhumathira1998@gmail.com
-              </Typography>
-            </Box>
-          </Grid>
-          <Grid item xs={12} sm={4} md={4}>
-            <Box
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
-              height="100%"
-            >
-              <PhoneIcon sx={{ mr: 1 }} />
-              <Typography variant="body1">+91 8138877620</Typography>
-            </Box>
-          </Grid>
-        </Grid>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          style={{ marginTop: '4rem' }}
+        >
+          <div className="glass-panel" style={{ padding: '3rem 2rem', border: '1px solid rgba(0, 240, 255, 0.1)' }}>
+            <Grid container spacing={4} justifyContent="center">
+              <Grid item xs={12} sm={4} md={4}>
+                <Box
+                  display="flex"
+                  flexDirection="column"
+                  alignItems="center"
+                  justifyContent="center"
+                  height="100%"
+                  sx={{
+                    transition: 'transform 0.3s ease, filter 0.3s ease',
+                    '&:hover': { transform: 'translateY(-10px)', filter: 'drop-shadow(0 0 10px rgba(0, 240, 255, 0.5))' }
+                  }}
+                >
+                  <div style={{ 
+                    backgroundColor: 'rgba(0, 240, 255, 0.1)', 
+                    padding: '1rem', 
+                    borderRadius: '50%',
+                    marginBottom: '1rem',
+                    border: '1px solid rgba(0, 240, 255, 0.3)'
+                  }}>
+                    <LocationOnIcon style={{ color: 'var(--accent-cyan)', fontSize: '2rem' }} />
+                  </div>
+                  <Typography variant="h6" style={{ fontFamily: 'var(--font-sans)', color: 'var(--text-primary)', fontWeight: 600, marginBottom: '0.5rem' }}>
+                    Location
+                  </Typography>
+                  <Typography variant="body1" style={{ color: 'var(--text-secondary)' }}>
+                    Kollam, Kerala, India
+                  </Typography>
+                </Box>
+              </Grid>
+              
+              <Grid item xs={12} sm={4} md={4}>
+                <Box
+                  display="flex"
+                  flexDirection="column"
+                  alignItems="center"
+                  justifyContent="center"
+                  height="100%"
+                  sx={{
+                    transition: 'transform 0.3s ease, filter 0.3s ease',
+                    '&:hover': { transform: 'translateY(-10px)', filter: 'drop-shadow(0 0 10px rgba(255, 0, 229, 0.5))' }
+                  }}
+                >
+                  <div style={{ 
+                    backgroundColor: 'rgba(255, 0, 229, 0.1)', 
+                    padding: '1rem', 
+                    borderRadius: '50%',
+                    marginBottom: '1rem',
+                    border: '1px solid rgba(255, 0, 229, 0.3)'
+                  }}>
+                    <EmailIcon style={{ color: 'var(--accent-magenta)', fontSize: '2rem' }} />
+                  </div>
+                  <Typography variant="h6" style={{ fontFamily: 'var(--font-sans)', color: 'var(--text-primary)', fontWeight: 600, marginBottom: '0.5rem' }}>
+                    Email
+                  </Typography>
+                  <Typography variant="body1" style={{ color: 'var(--text-secondary)' }}>
+                    <a href="mailto:anandhumathira1998@gmail.com" style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.3s, text-shadow 0.3s' }} onMouseOver={(e) => { e.target.style.color = 'var(--accent-magenta)'; e.target.style.textShadow = '0 0 8px rgba(255, 0, 229, 0.6)'; }} onMouseOut={(e) => { e.target.style.color = 'inherit'; e.target.style.textShadow = 'none'; }}>
+                      anandhumathira1998@gmail.com
+                    </a>
+                  </Typography>
+                </Box>
+              </Grid>
+              
+              <Grid item xs={12} sm={4} md={4}>
+                <Box
+                  display="flex"
+                  flexDirection="column"
+                  alignItems="center"
+                  justifyContent="center"
+                  height="100%"
+                  sx={{
+                    transition: 'transform 0.3s ease, filter 0.3s ease',
+                    '&:hover': { transform: 'translateY(-10px)', filter: 'drop-shadow(0 0 10px rgba(112, 0, 255, 0.5))' }
+                  }}
+                >
+                  <div style={{ 
+                    backgroundColor: 'rgba(112, 0, 255, 0.1)', 
+                    padding: '1rem', 
+                    borderRadius: '50%',
+                    marginBottom: '1rem',
+                    border: '1px solid rgba(112, 0, 255, 0.3)'
+                  }}>
+                    <PhoneIcon style={{ color: 'var(--accent-purple)', fontSize: '2rem' }} />
+                  </div>
+                  <Typography variant="h6" style={{ fontFamily: 'var(--font-sans)', color: 'var(--text-primary)', fontWeight: 600, marginBottom: '0.5rem' }}>
+                    Phone
+                  </Typography>
+                  <Typography variant="body1" style={{ color: 'var(--text-secondary)' }}>
+                    <a href="tel:+918138877620" style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.3s, text-shadow 0.3s' }} onMouseOver={(e) => { e.target.style.color = 'var(--accent-purple)'; e.target.style.textShadow = '0 0 8px rgba(112, 0, 255, 0.6)'; }} onMouseOut={(e) => { e.target.style.color = 'inherit'; e.target.style.textShadow = 'none'; }}>
+                      +91 8138877620
+                    </a>
+                  </Typography>
+                </Box>
+              </Grid>
+            </Grid>
+          </div>
+        </motion.div>
       </Container>
     </section>
   );
