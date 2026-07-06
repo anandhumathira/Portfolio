@@ -109,6 +109,7 @@ const ProjectCard = ({ project, index }) => {
           <img 
             src={project.imageUrl} 
             alt={project.title} 
+            loading="lazy"
             style={{ 
               width: '100%', 
               height: '100%', 

@@ -58,6 +58,7 @@ const About = () => {
                 <img
                   src="./about2.jpg"
                   alt="About me"
+                  loading="lazy"
                   className="img-fluid"
                   style={{
                     borderRadius: "20px",

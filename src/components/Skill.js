@@ -105,6 +105,7 @@ const Skill = () => {
                     <img
                       src={skill.image}
                       alt={skill.name}
+                      loading="lazy"
                       style={{
                         width: isMobile ? "50px" : "60px",
                         height: isMobile ? "50px" : "60px",

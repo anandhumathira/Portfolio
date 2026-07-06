@@ -8,6 +8,7 @@ import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { faLinkedin } from "@fortawesome/free-brands-svg-icons";
 
 const headings = [
+  "Full Stack Developer",
   "Front-End Developer",
   "MERN Stack Developer",
   "Back-End Developer",
